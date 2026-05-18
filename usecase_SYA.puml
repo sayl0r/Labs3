@@ -1,0 +1,41 @@
+@startuml
+actor "Покупатель" as Customer
+actor "Администратор" as Admin
+actor "Платёжная система" as PaymentSystem
+
+rectangle "Интернет-магазин" {
+  
+  usecase "Поиск товаров" as Search
+  usecase "Просмотр товара" as ViewProduct
+  usecase "Добавление в корзину" as AddToCart
+  usecase "Оформление заказа" as Checkout
+  usecase "Оплата заказа" as Pay
+  usecase "Управление каталогом" as ManageCatalog
+  usecase "Управление заказами" as ManageOrders
+  usecase "Авторизация" as Login
+  usecase "Регистрация" as Register
+  usecase "Просмотр истории заказов" as OrderHistory
+}
+
+' Ассоциации для Покупателя
+Customer --> Search
+Customer --> ViewProduct
+Customer --> AddToCart
+Customer --> Checkout
+Customer --> Register
+Customer --> Login
+Customer --> OrderHistory
+
+' Ассоциации для Администратора
+Admin --> ManageCatalog
+Admin --> ManageOrders
+
+' Ассоциации для Платёжной системы
+PaymentSystem --> Pay
+
+' Отношения include и extend
+Checkout <|-- Login : <<include>>
+Pay <|-- Checkout : <<include>>
+AddToCart <|-- Login : <<extend>>
+OrderHistory <|-- Login : <<include>>
+@enduml
